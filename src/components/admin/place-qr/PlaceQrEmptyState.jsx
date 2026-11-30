@@ -22,7 +22,6 @@ export default function PlaceQrEmptyState({ actionLoading, onGenerateQr }) {
           disabled={actionLoading}
           size="md"
         >
-          <Sparkles className="size-4" />
           <span>{actionLoading ? 'Generando...' : 'Generar Código QR'}</span>
         </Button>
         <span className="text-xs text-gris-400">

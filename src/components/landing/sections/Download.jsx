@@ -1,4 +1,4 @@
-import { Download as DownloadIcon, Mail } from 'lucide-react'
+import { BookOpen, Download as DownloadIcon, Mail } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import Reveal from '@/components/ui/Reveal'
 import { SITE } from '@/config/site'
@@ -13,6 +13,7 @@ const INSTALL_STEPS = [
 // Mientras SITE.apk.url esté vacío se muestra el estado "Próximamente".
 export default function Download() {
   const { url, version, size, minAndroid } = SITE.apk
+  const manual = SITE.manual
   const available = Boolean(url)
 
   const details = [
@@ -61,13 +62,6 @@ export default function Download() {
 
           <h3 className="mt-5 text-xl font-extrabold sm:mt-6 sm:text-3xl">XíimbalApp para Android</h3>
 
-          <span
-            className={`mt-3 inline-block rounded-full px-4 py-1 text-sm font-bold sm:mt-4 ${available ? 'bg-success-light text-success' : 'bg-amber-100 text-amber-800'
-              }`}
-          >
-            {available ? 'Disponible' : 'Próximamente'}
-          </span>
-
           {details.length > 0 && (
             <dl className="mt-6 flex flex-wrap justify-center gap-x-10 gap-y-3">
               {details.map(([label, value]) => (
@@ -104,6 +98,20 @@ export default function Download() {
               </>
             )}
           </div>
+
+          {manual?.url && (
+            <p className="mt-3.5 text-sm sm:mt-4 sm:text-base">
+              <a
+                href={manual.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-amber-800 underline decoration-amber-800/40 underline-offset-4 transition-colors hover:text-amber-950 hover:decoration-amber-950"
+              >
+                <BookOpen className="size-4 shrink-0" aria-hidden />
+                <span>Descargar {manual.title ? manual.title.toLowerCase() : 'manual de usuario'}</span>
+              </a>
+            </p>
+          )}
 
           <div className="mt-8 border-t border-amber-100 pt-6 text-left sm:mt-10 sm:pt-8">
             <h4 className="text-center text-base font-extrabold text-amber-800 sm:text-lg">Cómo instalarla</h4>

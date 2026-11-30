@@ -17,8 +17,15 @@ export const SITE = {
   apk: {
     url: 'https://github.com/RaulNahuat/xiimbalapp-downloads/releases/download/v1.0.0/XiimbalApp.apk',
     version: '1.0.0',                     // OPCIONAL - ejemplo: 1.0.0
-    size: '215 MB',                        // OPCIONAL - ejemplo: 45 MB
+    size: '209 MB',                        // OPCIONAL - ejemplo: 45 MB
     minAndroid: 'Android 13.0 o superior', // OPCIONAL - ejemplo: Android 8.0 o superior
+  },
+
+  manual: {
+    title: 'Manual de usuario',
+    description: 'Aquí puedes ver el manual de usuario de XíimbalApp',
+    url: 'https://github.com/RaulNahuat/xiimbalapp-downloads/releases/download/v1.0.0/ManualUsuario_XiimbalApp_V.1.0.pdf',
+
   },
 
   // Redes sociales
